@@ -1,0 +1,7 @@
+name: payment-service
+description: Processes payments and publishes payment events
+port: 8001
+critical: true
+owner: payments-team
+publishes:
+  - payment.completed

@@ -1,0 +1,22 @@
+diff --git a/payment-service/app/main.py b/payment-service/app/main.py
+index 83de160..beab614 100644
+--- a/payment-service/app/main.py
++++ b/payment-service/app/main.py
+@@ -35,6 +35,7 @@ def create_payment(req: PaymentRequest):
+         "transaction_id": transaction_id,
+         "payment_status": "success",
+         "amount": req.amount,
++        "transaction_description": f"Payment for order {req.order_id}",
+     }
+ 
+ 
+diff --git a/payment-service/openapi.yaml b/payment-service/openapi.yaml
+index b5f75e8..3d4f06e 100644
+--- a/payment-service/openapi.yaml
++++ b/payment-service/openapi.yaml
+@@ -61,3 +61,5 @@ components:
+           type: string
+         amount:
+           type: number
++        transaction_description:
++          type: string

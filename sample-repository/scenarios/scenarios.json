@@ -1,0 +1,34 @@
+[
+  {
+    "id": "scenario-1-breaking-api",
+    "title": "Renamed payment field",
+    "kind": "Scenario 1 \u00b7 Breaking API change",
+    "description": "Payment Service renames `payment_status` to `status` in its response and event. Who still reads the old field?",
+    "expected_risk": "HIGH",
+    "changed_service": "payment-service"
+  },
+  {
+    "id": "scenario-2-non-breaking",
+    "title": "Added optional field",
+    "kind": "Scenario 2 \u00b7 Non-breaking change",
+    "description": "Payment Service adds an optional `transaction_description`. Existing consumers should remain compatible.",
+    "expected_risk": "LOW",
+    "changed_service": "payment-service"
+  },
+  {
+    "id": "scenario-3-db-column",
+    "title": "Renamed database column",
+    "kind": "Scenario 3 \u00b7 Database schema change",
+    "description": "`users.email` becomes `users.email_address`. A service that reads the table directly is exposed.",
+    "expected_risk": "HIGH",
+    "changed_service": "user-service"
+  },
+  {
+    "id": "scenario-4-indirect",
+    "title": "Indirect propagation",
+    "kind": "Scenario 4 \u00b7 Indirect impact",
+    "description": "User Service renames `email` in its API. Order breaks directly; Notification may break through Order.",
+    "expected_risk": "HIGH",
+    "changed_service": "user-service"
+  }
+]

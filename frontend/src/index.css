@@ -1,0 +1,95 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  @apply bg-storm-950 font-sans text-slate-200 antialiased;
+  background-image:
+    radial-gradient(1200px 600px at 12% -10%, rgba(42, 169, 245, 0.14), transparent 60%),
+    radial-gradient(900px 500px at 92% 0%, rgba(120, 90, 255, 0.12), transparent 60%),
+    linear-gradient(180deg, #05080f 0%, #070c16 100%);
+  background-attachment: fixed;
+}
+
+::selection {
+  background: rgba(92, 195, 255, 0.35);
+}
+
+/* ---------- surfaces (rain lands on these) ---------- */
+@layer components {
+  .glass {
+    @apply rounded-2xl border border-white/10 bg-storm-850/70 shadow-[0_8px_30px_rgba(0,0,0,0.35)] backdrop-blur-md;
+  }
+  .glass-hover {
+    @apply transition duration-300 hover:-translate-y-0.5 hover:border-rain-400/40;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold transition duration-200 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply btn bg-gradient-to-br from-rain-400 to-rain-500 text-storm-950 shadow-[0_0_24px_rgba(42,169,245,0.35)] hover:brightness-110;
+  }
+  .btn-ghost {
+    @apply btn border border-white/15 bg-white/5 text-slate-200 hover:border-rain-400/50 hover:bg-white/10;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide;
+  }
+  .label {
+    @apply text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-400;
+  }
+  .code {
+    @apply rounded-lg border border-white/10 bg-black/40 p-3 font-mono text-[12.5px] leading-relaxed text-slate-300;
+  }
+}
+
+/* heading gradient */
+.text-gradient {
+  background: linear-gradient(100deg, #e8f6ff 0%, #5cc3ff 45%, #a58bff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* React Flow – dark integration */
+.react-flow__attribution {
+  display: none;
+}
+.react-flow__controls button {
+  background: #131d31;
+  border-color: #1c2a45;
+  fill: #9bd8ff;
+}
+.react-flow__controls button:hover {
+  background: #1c2a45;
+}
+.react-flow__edge-text {
+  fill: #9bd8ff;
+  font-size: 10px;
+}
+.react-flow__minimap {
+  background: #0a101c;
+}
+
+/* scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #2a3c5f transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-floaty,
+  .animate-pulseRing {
+    animation: none;
+  }
+}

@@ -1,0 +1,37 @@
+diff --git a/user-service/app/main.py b/user-service/app/main.py
+index 75dfba7..59492f7 100644
+--- a/user-service/app/main.py
++++ b/user-service/app/main.py
+@@ -20,7 +20,7 @@ def create_user(user: UserIn):
+     cur = conn.execute("INSERT INTO users (name, email) VALUES (?, ?)", (user.name, user.email))
+     conn.commit()
+     conn.close()
+-    return {"id": cur.lastrowid, "name": user.name, "email": user.email}
++    return {"id": cur.lastrowid, "name": user.name, "email_address": user.email}
+ 
+ 
+ @app.get("/users/{user_id}")
+@@ -30,4 +30,4 @@ def get_user(user_id: int):
+     conn.close()
+     if row is None:
+         raise HTTPException(status_code=404, detail="user not found")
+-    return {"id": row[0], "name": row[1], "email": row[2]}
++    return {"id": row[0], "name": row[1], "email_address": row[2]}
+diff --git a/user-service/openapi.yaml b/user-service/openapi.yaml
+index 05cc7c8..b2cca77 100644
+--- a/user-service/openapi.yaml
++++ b/user-service/openapi.yaml
+@@ -52,11 +52,11 @@ components:
+       required:
+         - id
+         - name
+-        - email
++        - email_address
+       properties:
+         id:
+           type: integer
+         name:
+           type: string
+-        email:
++        email_address:
+           type: string

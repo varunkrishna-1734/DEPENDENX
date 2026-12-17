@@ -1,0 +1,6 @@
+name: user-service
+description: Manages customer information
+port: 8003
+owner: accounts-team
+owns_tables:
+  - users

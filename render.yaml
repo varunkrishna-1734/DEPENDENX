@@ -1,0 +1,20 @@
+# Render blueprint – backend API (frontend deploys to Vercel, see frontend/vercel.json)
+services:
+  - type: web
+    name: dependenx-api
+    runtime: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.3"
+      - key: DATABASE_URL          # PostgreSQL connection string (Render Postgres, Neon, Supabase...)
+        sync: false
+      - key: GEMINI_API_KEY        # optional – rule-based explanations are used when empty
+        sync: false
+      - key: FRONTEND_URL          # e.g. https://dependenx.vercel.app (CORS)
+        sync: false
+      - key: SAMPLE_REPO_DIR
+        value: ../sample-repository

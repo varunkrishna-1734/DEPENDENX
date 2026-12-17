@@ -1,0 +1,45 @@
+diff --git a/payment-service/app/main.py b/payment-service/app/main.py
+index 83de160..a5ece88 100644
+--- a/payment-service/app/main.py
++++ b/payment-service/app/main.py
+@@ -28,12 +28,12 @@ def create_payment(req: PaymentRequest):
+         {
+             "order_id": req.order_id,
+             "transaction_id": transaction_id,
+-            "payment_status": "success",
++            "status": "success",
+         },
+     )
+     return {
+         "transaction_id": transaction_id,
+-        "payment_status": "success",
++        "status": "success",
+         "amount": req.amount,
+     }
+ 
+@@ -45,6 +45,6 @@ def get_payment(transaction_id: str):
+         raise HTTPException(status_code=404, detail="payment not found")
+     return {
+         "transaction_id": transaction_id,
+-        "payment_status": payment["payment_status"],
++        "status": payment["payment_status"],
+         "amount": payment["amount"],
+     }
+diff --git a/payment-service/openapi.yaml b/payment-service/openapi.yaml
+index b5f75e8..0609868 100644
+--- a/payment-service/openapi.yaml
++++ b/payment-service/openapi.yaml
+@@ -53,11 +53,11 @@ components:
+       type: object
+       required:
+         - transaction_id
+-        - payment_status
++        - status
+       properties:
+         transaction_id:
+           type: string
+-        payment_status:
++        status:
+           type: string
+         amount:
+           type: number

@@ -1,0 +1,34 @@
+diff --git a/user-service/app/main.py b/user-service/app/main.py
+index 75dfba7..42a1db7 100644
+--- a/user-service/app/main.py
++++ b/user-service/app/main.py
+@@ -17,7 +17,7 @@ class UserIn(BaseModel):
+ @app.post("/users")
+ def create_user(user: UserIn):
+     conn = sqlite3.connect(DB_PATH)
+-    cur = conn.execute("INSERT INTO users (name, email) VALUES (?, ?)", (user.name, user.email))
++    cur = conn.execute("INSERT INTO users (name, email_address) VALUES (?, ?)", (user.name, user.email))
+     conn.commit()
+     conn.close()
+     return {"id": cur.lastrowid, "name": user.name, "email": user.email}
+@@ -26,7 +26,7 @@ def create_user(user: UserIn):
+ @app.get("/users/{user_id}")
+ def get_user(user_id: int):
+     conn = sqlite3.connect(DB_PATH)
+-    row = conn.execute("SELECT id, name, email FROM users WHERE id = ?", (user_id,)).fetchone()
++    row = conn.execute("SELECT id, name, email_address FROM users WHERE id = ?", (user_id,)).fetchone()
+     conn.close()
+     if row is None:
+         raise HTTPException(status_code=404, detail="user not found")
+diff --git a/user-service/db/schema.sql b/user-service/db/schema.sql
+index 06f3b18..4bc94f0 100644
+--- a/user-service/db/schema.sql
++++ b/user-service/db/schema.sql
+@@ -1,6 +1,6 @@
+ CREATE TABLE users (
+     id INTEGER PRIMARY KEY,
+     name TEXT NOT NULL,
+-    email TEXT NOT NULL,
++    email_address TEXT NOT NULL,
+     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+ );

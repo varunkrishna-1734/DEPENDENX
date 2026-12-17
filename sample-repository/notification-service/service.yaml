@@ -1,0 +1,8 @@
+name: notification-service
+description: Sends order notifications
+port: 8004
+owner: engagement-team
+subscribes:
+  - payment.completed
+env:
+  ORDER_SERVICE_URL: http://order-service:8002

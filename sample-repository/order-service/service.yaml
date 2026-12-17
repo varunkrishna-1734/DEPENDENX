@@ -1,0 +1,10 @@
+name: order-service
+description: Places customer orders
+port: 8002
+owner: commerce-team
+depends_on:
+  - payment-service
+  - user-service
+env:
+  PAYMENT_SERVICE_URL: http://payment-service:8001
+  USER_SERVICE_URL: http://user-service:8003
